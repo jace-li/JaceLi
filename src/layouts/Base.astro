@@ -22,6 +22,7 @@ const {
   noindex = false,
 } = Astro.props
 const canonical = new URL(Astro.url.pathname, site.url)
+const webAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN?.trim()
 ---
 
 <!doctype html>
@@ -113,5 +114,13 @@ const canonical = new URL(Astro.url.pathname, site.url)
       </main>
       <Footer />
     </div>
+    {import.meta.env.PROD && webAnalyticsToken && (
+      <script
+        is:inline
+        type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: webAnalyticsToken })}
+      />
+    )}
   </body>
 </html>

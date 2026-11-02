@@ -12,7 +12,7 @@ export default function SiteMascot({ size = 88 }: Props) {
         reactions="/mascots/jace-li-reactions.webp"
         size={size}
         className="mascot-button"
-        label="little Jace"
+        label="Jace Li"
       />
     </div>
   )

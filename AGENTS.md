@@ -35,6 +35,7 @@ Read the active `package.json` and config before relying on command behavior. Th
 - `assets/brand/`: user-supplied originals. `public/brand/`: optimized logos. `public/mascots/`: the two existing 3×3 sprite atlases.
 - `scripts/generate-og.ts`: self-contained SVG plus 1200×630 PNG, using current data and the original Jace image. Output is `public/og.svg` and `public/og.png`; the page shares the PNG.
 - `wrangler.jsonc`: Cloudflare config. `public/_headers`: static response headers. `dist/`, `.astro/`, `.wrangler/`, and `node_modules/` are generated/local output.
+- Cloudflare Web Analytics uses the public `PUBLIC_CF_WEB_ANALYTICS_TOKEN` build variable. Inject the official beacon only into production HTML when set; keep the value in ignored `.env` locally or in the deployment build environment, never use a Cloudflare API token as its value. It is baked into static HTML, so Wrangler runtime vars do not configure it. Use manual snippet installation in Cloudflare, not simultaneous automatic injection.
 
 ## Design and approved content
 

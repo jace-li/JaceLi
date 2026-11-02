@@ -22,7 +22,8 @@ export const projects = [
     name: 'Vorgrid',
     href: 'https://vorgrid.com',
     logo: '/brand/vorgrid.webp',
-    description: 'A local 3D printing library with print-setting versions.',
+    description:
+      'A local, geometry-first workbench for managing 3D printing assets, model structure, print-setting versions, and workflows.',
   },
 ] as const
 
