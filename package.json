@@ -1,0 +1,51 @@
+{
+  "name": "jace-li",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.3.11",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "preview:cloudflare": "bun run build && wrangler dev",
+    "deploy": "bun run build && wrangler deploy",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:all": "bun run test && bun run format:check && bun run build",
+    "test": "bun test",
+    "og:generate": "bun scripts/generate-og.ts"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.2",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.4.4",
+    "lucide-react": "^1.66.0",
+    "motion": "^14.9.0",
+    "page-mascot": "^0.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@testing-library/user-event": "^14.6.8",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "^21.0.4",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.5",
+    "typescript": "~5.9.3",
+    "wrangler": "^4.156.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

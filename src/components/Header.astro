@@ -1,0 +1,25 @@
+---
+import ThemeToggle from './ThemeToggle'
+interface Props {
+  current?: 'home' | 'notes' | 'work'
+}
+const { current = 'home' } = Astro.props
+---
+
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label="Jace Li home">
+    <span class="wordmark-text">Jace.Li</span>
+  </a>
+  <div class="header-right">
+    <nav aria-label="Main navigation">
+      <a href="/#work" aria-current={current === 'work' ? 'page' : undefined}>
+        Work
+      </a>
+      <a href="/notes/" aria-current={current === 'notes' ? 'page' : undefined}>
+        Writing
+      </a>
+      <a href="/#about">About</a>
+    </nav>
+    <ThemeToggle client:load />
+  </div>
+</header>

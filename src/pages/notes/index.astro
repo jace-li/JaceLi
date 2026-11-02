@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro'
+import Icon from '../../components/Icon.astro'
+import { getNotes, formatDate } from '../../lib/notes'
+const notes = await getNotes()
+const years = [...new Set(notes.map((note) => note.data.date.getUTCFullYear()))]
+---
+
+<Base
+  title="Notes — Jace Li"
+  description="Notes on building software, keeping things simple, and paying attention to the details."
+  current="notes"
+>
+  <div class="page-intro">
+    <a class="back-link" href="/">
+      <Icon name="arrow-left" size={15} /> Home
+    </a>
+    <span class="eyebrow">An open notebook</span>
+    <h1>
+      Field notes<span class="accent-period">.</span>
+    </h1>
+    <p>
+      Things I’m making, things I’m learning,
+      <br class="desktop-break" /> and a few thoughts along the way.
+    </p>
+  </div>
+  <section class="archive" aria-label="All notes">
+    {years.map((year) => (
+      <div class="archive-group">
+        <div class="archive-year">
+          {year}{' '}
+          <span>
+            {
+              notes.filter((note) => note.data.date.getUTCFullYear() === year)
+                .length
+            }{' '}
+            {notes.filter((note) => note.data.date.getUTCFullYear() === year)
+              .length === 1
+              ? 'note'
+              : 'notes'}
+          </span>
+        </div>
+        <div class="note-list">
+          {notes
+            .filter((note) => note.data.date.getUTCFullYear() === year)
+            .map((note) => (
+              <article class="note-row archive-note">
+                <div class="note-info">
+                  <span class="note-category">{note.data.category}</span>
+                  <h2>
+                    <a href={`/notes/${note.id}/`}>
+                      {note.data.title}
+                      <Icon size={16} />
+                    </a>
+                  </h2>
+                  <p>{note.data.description}</p>
+                </div>
+                <time datetime={note.data.date.toISOString()}>
+                  {formatDate(note.data.date)}
+                </time>
+              </article>
+            ))}
+        </div>
+      </div>
+    ))}
+  </section>
+  <a class="rss-link" href="/rss.xml">
+    <Icon name="rss" size={15} /> Follow along with RSS
+  </a>
+</Base>

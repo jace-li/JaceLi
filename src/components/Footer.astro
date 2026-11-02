@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro'
+---
+
+<footer class="site-footer">
+  <a class="footer-signature" href="/">
+    Jace Li <span>© {new Date().getUTCFullYear()}</span>
+  </a>
+  <div class="footer-links">
+    <a class="icon-link" href="/rss.xml">
+      RSS <Icon name="rss" size={13} />
+    </a>
+    <a class="back-to-top" href="#top">
+      Back to top <span aria-hidden="true">↑</span>
+    </a>
+  </div>
+</footer>
